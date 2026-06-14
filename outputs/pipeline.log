@@ -1,0 +1,100 @@
+2026-06-14 01:20:54  [INFO]  ============================================================
+2026-06-14 01:20:54  [INFO]    Customer Churn Prediction System � Pipeline Start
+2026-06-14 01:20:54  [INFO]  ============================================================
+2026-06-14 01:21:14  [INFO]  
+[STEP 1/5] Data Preprocessing ...
+2026-06-14 01:21:14  [INFO]  Loaded dataset: 7043 rows × 21 columns
+2026-06-14 01:21:14  [INFO]  Schema validation passed ✓
+2026-06-14 01:21:14  [INFO]  Duplicate removal: 0 rows dropped (7043 remaining)
+2026-06-14 01:21:14  [INFO]  Missing values detected:
+TotalCharges    11
+dtype: int64
+2026-06-14 01:21:14  [INFO]    Filled 'TotalCharges' NaNs with median (1397.47)
+2026-06-14 01:21:14  [INFO]  Missing value handling complete ✓
+2026-06-14 01:21:14  [INFO]  Outlier analysis complete ✓  |  {'tenure': {'lower_bound': np.float64(-60.0), 'upper_bound': np.float64(124.0), 'n_outliers': 0}, 'MonthlyCharges': {'lower_bound': np.float64(-46.02499999999999), 'upper_bound': np.float64(171.375), 'n_outliers': 0}, 'TotalCharges': {'lower_bound': np.float64(-4674.3375), 'upper_bound': np.float64(8863.1625), 'n_outliers': 0}}
+2026-06-14 01:21:14  [INFO]  Target encoding complete ✓
+2026-06-14 01:21:14  [INFO]  Core preprocessing pipeline finished ✓
+2026-06-14 01:21:14  [INFO]  Cleaned dataset shape: (7043, 20)
+2026-06-14 01:21:14  [INFO]  
+[STEP 2/5] Feature Engineering ...
+2026-06-14 01:21:14  [INFO]  Feature engineering complete OK  |  Added: ['AvgMonthlySpend', 'ContractLengthScore', 'ServiceCount', 'HasOnlineServices', 'HasSecurityServices', 'PaymentRiskScore']
+2026-06-14 01:21:14  [INFO]  
+[STEP 3/5] Generating EDA Plots ...
+2026-06-14 01:21:14  [INFO]  Generating EDA plots …
+2026-06-14 01:21:15  [INFO]  Plot saved -> outputs/plots\churn_distribution.png
+2026-06-14 01:21:15  [INFO]  Plot saved -> outputs/plots\correlation_heatmap.png
+2026-06-14 01:21:16  [INFO]  Plot saved -> outputs/plots\churn_by_contract.png
+2026-06-14 01:21:16  [INFO]  Plot saved -> outputs/plots\churn_by_payment_method.png
+2026-06-14 01:21:17  [INFO]  Plot saved -> outputs/plots\tenure_vs_churn.png
+2026-06-14 01:21:17  [INFO]  Plot saved -> outputs/plots\monthly_charges_vs_churn.png
+2026-06-14 01:21:17  [INFO]  All 6 EDA plots generated ✓
+2026-06-14 01:21:17  [INFO]  
+[STEP 4/5] Encoding categoricals and scaling numericals ...
+2026-06-14 01:21:17  [INFO]  One-hot encoding complete ✓  |  37 total columns
+2026-06-14 01:21:17  [INFO]  Scaler fitted and saved → outputs/models/scaler.pkl
+2026-06-14 01:21:17  [INFO]  Final feature matrix: (7043, 37)
+2026-06-14 01:21:17  [INFO]  
+[STEP 5/5] Model Training + Hyperparameter Tuning ...
+2026-06-14 01:21:17  [INFO]  Class distribution — Churn: 1869 (26.5%)  No Churn: 5174 (73.5%)
+2026-06-14 01:21:17  [INFO]  Train size: 5634 | Test size: 1409
+2026-06-14 01:21:17  [INFO]  Training Logistic Regression with RandomizedSearchCV …
+2026-06-14 01:21:22  [INFO]  LR best params: {'solver': 'liblinear', 'penalty': 'l1', 'max_iter': 500, 'C': 100}  CV ROC-AUC: 0.8451
+2026-06-14 01:21:23  [INFO]  Logistic Regression             Acc=0.7431  F1=0.6141  ROC-AUC=0.8400  PR-AUC=0.6283
+2026-06-14 01:21:23  [INFO]  Training Random Forest with RandomizedSearchCV …
+2026-06-14 01:21:47  [INFO]  RF best params: {'n_estimators': 300, 'min_samples_split': 5, 'min_samples_leaf': 4, 'max_features': 'sqrt', 'max_depth': 5}  CV ROC-AUC: 0.8445
+2026-06-14 01:21:48  [INFO]  Random Forest                   Acc=0.7289  F1=0.6118  ROC-AUC=0.8390  PR-AUC=0.6361
+2026-06-14 01:21:48  [INFO]  Training XGBoost with RandomizedSearchCV …
+2026-06-14 01:22:21  [INFO]  XGB best params: {'subsample': 0.6, 'n_estimators': 100, 'min_child_weight': 1, 'max_depth': 4, 'learning_rate': 0.1, 'gamma': 0.1, 'colsample_bytree': 1.0}  CV ROC-AUC: 0.8444
+2026-06-14 01:22:21  [INFO]  XGBoost                         Acc=0.7580  F1=0.6321  ROC-AUC=0.8434  PR-AUC=0.6570
+2026-06-14 01:22:21  [INFO]  Model comparison saved → outputs/models/model_comparison.csv
+2026-06-14 01:22:21  [INFO]  
+============================================================
+2026-06-14 01:22:21  [INFO]    Best Model: XGBoost
+2026-06-14 01:22:21  [INFO]    ROC-AUC:   0.8434
+2026-06-14 01:22:21  [INFO]    F1 Score:  0.6321
+2026-06-14 01:22:21  [INFO]    PR-AUC:    0.6570
+2026-06-14 01:22:22  [INFO]  ============================================================
+
+2026-06-14 01:22:22  [INFO]  Best model saved → outputs/models/best_model.pkl
+2026-06-14 01:22:22  [INFO]  Final metrics saved → outputs/models/final_metrics.json
+2026-06-14 01:22:23  [INFO]  
+[BONUS] Running Evaluation, SHAP, and Business Impact Analysis ...
+2026-06-14 01:22:25  [INFO]  Plot saved -> outputs/plots\confusion_matrix_logistic_regression.png
+2026-06-14 01:22:28  [INFO]  Plot saved -> outputs/plots\confusion_matrix_random_forest.png
+2026-06-14 01:22:29  [INFO]  Plot saved -> outputs/plots\confusion_matrix_xgboost.png
+2026-06-14 01:22:32  [INFO]  Plot saved -> outputs/plots\roc_curve_comparison.png
+2026-06-14 01:22:35  [INFO]  Plot saved -> outputs/plots\pr_curve_comparison.png
+2026-06-14 01:22:40  [INFO]  Plot saved -> outputs/plots\feature_importance.png
+2026-06-14 01:22:47  [INFO]  Computing SHAP values (this may take a moment) …
+2026-06-14 01:22:50  [INFO]  Plot saved -> outputs/plots\shap_summary.png
+2026-06-14 01:22:50  [INFO]  SHAP summary plot saved ✓
+2026-06-14 01:22:50  [INFO]  Business Impact — Predicted Churn: 2754 | Monthly Revenue at Risk: $206,622
+2026-06-14 01:22:53  [INFO]  Plot saved -> outputs/plots\revenue_at_risk.png
+2026-06-14 01:22:56  [INFO]  Plot saved -> outputs/plots\churn_risk_distribution.png
+2026-06-14 01:22:56  [INFO]  Full evaluation pipeline complete ✓
+2026-06-14 01:22:56  [INFO]  
+============================================================
+  BUSINESS IMPACT SUMMARY
+  Predicted Churners     : 2,754
+  Overall Churn Rate     : 39.1%
+  Monthly Revenue at Risk: $206,622
+  Annual Revenue at Risk : $2,479,461
+============================================================
+
+2026-06-14 01:22:57  [INFO]  
+============================================================
+  PIPELINE COMPLETE in 122.0s
+
+  Best Model  : XGBoost
+
+  Model Metrics:
+                     Accuracy  Precision  Recall      F1  ROC_AUC  PR_AUC
+Model                                                                    
+Logistic Regression    0.7431     0.5106  0.7701  0.6141   0.8400  0.6283
+Random Forest          0.7289     0.4934  0.8048  0.6118   0.8390  0.6361
+XGBoost                0.7580     0.5298  0.7834  0.6321   0.8434  0.6570
+
+  Artifacts saved to outputs/
+============================================================
+
+2026-06-14 01:22:57  [INFO]  Run the dashboard with:  streamlit run app.py

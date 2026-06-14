@@ -1,0 +1,25 @@
+{
+  "best_model": "XGBoost",
+  "roc_auc": 0.8434,
+  "pr_auc": 0.657,
+  "f1_score": 0.6321,
+  "accuracy": 0.758,
+  "precision": 0.5298,
+  "recall": 0.7834,
+  "cv_roc_auc": 0.8444,
+  "top_features": [
+    "ContractLengthScore",
+    "InternetService_Fiber optic",
+    "InternetService_No",
+    "StreamingMovies_Yes",
+    "StreamingTV_Yes",
+    "PaymentMethod_Electronic check",
+    "tenure",
+    "PaperlessBilling_Yes",
+    "PhoneService_Yes",
+    "PaymentRiskScore"
+  ],
+  "dataset_size": 7043,
+  "n_features": 36,
+  "smote_used": false
+}
